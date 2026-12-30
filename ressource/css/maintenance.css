@@ -1,0 +1,256 @@
+/* ==========================================================================
+   maintenance.css
+   Surcouche propre à la page de maintenance — à charger APRÈS new_style.css.
+   Ne redéfinit que ce que le thème du site ne fournit pas déjà.
+   À placer dans /ressource/css/maintenance.css
+   ========================================================================== */
+
+/* --- Bouton de bascule du thème dans la barre de navigation --- */
+#dark-mode-toggle {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, .35);
+    color: inherit;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+#dark-mode-toggle:hover {
+    transform: translateY(-2px);
+    border-color: #03e6e6;
+}
+
+#dark-mode-toggle:focus-visible {
+    outline: 3px solid #03e6e6;
+    outline-offset: 2px;
+}
+
+/* --- Accessibilité --- */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 0;
+    z-index: 200;
+    padding: 10px 16px;
+    background: #3498db;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 0 0 8px 0;
+}
+
+.skip-link:focus {
+    left: 0;
+}
+
+.noscript {
+    text-align: center;
+}
+
+/* --- Carte centrale --- */
+.maintenance {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    padding: 2.5rem 2rem;
+}
+
+.maintenance .icon-wrap {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 1.5rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: rgba(52, 152, 219, .14);
+    color: #3498db;
+}
+
+.maintenance .icon-wrap svg {
+    width: 42px;
+    height: 42px;
+    animation: spin 6s linear infinite;
+    transform-origin: center;
+}
+
+.maintenance h1 {
+    margin: 0 0 .75rem;
+    font-size: clamp(1.5rem, 4.5vw, 2rem);
+    color: #2c3e50;
+    letter-spacing: -.02em;
+}
+
+.maintenance .lead {
+    margin: 0 auto 1.75rem;
+    max-width: 46ch;
+    color: #555;
+}
+
+/* --- Barre de progression indéterminée --- */
+.progress {
+    position: relative;
+    height: 8px;
+    border-radius: 999px;
+    background: rgba(52, 152, 219, .18);
+    overflow: hidden;
+    margin-bottom: .6rem;
+}
+
+.progress::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, #3498db, transparent);
+    animation: slide 1.6s ease-in-out infinite;
+}
+
+.progress-label {
+    margin: 0 0 1.75rem;
+    font-size: .78rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #6b7280;
+}
+
+/* --- Encarts d'état --- */
+.meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+    margin: 0 0 1.75rem;
+    text-align: left;
+}
+
+.meta-item {
+    padding: .85rem 1rem;
+    border-radius: 8px;
+    border-left: 4px solid #3498db;
+    background: #f0f8ff;
+}
+
+.meta-item .k {
+    display: block;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #6b7280;
+    margin-bottom: 2px;
+}
+
+.meta-item .v {
+    font-weight: 600;
+    font-size: .95rem;
+}
+
+/* --- Boutons --- */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.btn-ghost {
+    background: transparent;
+    color: #2c5074;
+    border: 1px solid #cfd8e3;
+}
+
+.btn-ghost:hover {
+    background: #eaf2fb;
+}
+
+.btn:focus-visible {
+    outline: 3px solid #03e6e6;
+    outline-offset: 2px;
+}
+
+.footer-link {
+    color: #fff;
+}
+
+.footer-link:hover {
+    color: #03e6e6;
+}
+
+/* --- Mode sombre, aligné sur les règles .dark-mode de new_style.css --- */
+.dark-mode .maintenance h1 {
+    color: #f0f8ff;
+}
+
+.dark-mode .maintenance .lead {
+    color: #c9ced6;
+}
+
+.dark-mode .maintenance .icon-wrap {
+    background: rgba(52, 152, 219, .22);
+    color: #5dade2;
+}
+
+.dark-mode .meta-item {
+    background: #2d2d2d;
+}
+
+.dark-mode .meta-item .k,
+.dark-mode .progress-label {
+    color: #a9b1bd;
+}
+
+.dark-mode .progress {
+    background: rgba(255, 255, 255, .12);
+}
+
+.dark-mode .btn-ghost {
+    color: #e0e0e0;
+    border-color: #3a3a3a;
+}
+
+.dark-mode .btn-ghost:hover {
+    background: #2d2d2d;
+}
+
+.dark-mode #dark-mode-toggle {
+    border-color: #3a3a3a;
+}
+
+/* --- Animations --- */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes slide {
+    0% {
+        transform: translateX(-110%);
+    }
+    100% {
+        transform: translateX(260%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .001ms !important;
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 768px) {
+    .maintenance {
+        padding: 1.75rem 1.25rem;
+    }
+
+    .actions .btn {
+        width: 100%;
+        text-align: center;
+    }
+}

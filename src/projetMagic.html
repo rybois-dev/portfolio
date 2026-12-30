@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../ressource/css/new_style.css">
+    <script src="../ressource/script/script.js"></script>
+    <title>Magic : The Gathering Arena</title>
+</head>
+<body>
+    <header>
+        <div class="burger">
+            <img src="../ressource/images/menu2.png" alt="menuFerme" id="ferme">
+            <img src="../ressource/images/menu_ouvert.png" alt="menuOuvert" id="ouvert">
+            <div id="menu2">
+                <div>
+                    <a href="../src/index.html">Accueil</a>
+                </div>
+                <div>
+                    <a href="../src/index.html#projets">Projets</a>
+                </div>
+                <div>
+                    <a href="../src/bilanApprentissagesBut2.html">Bilan d'apprentissages</a>
+                </div>
+                <div>
+                    <a href="../src/index.html#experiences">Expériences</a>
+                </div>
+                <div>
+                    <a href="../src/index.html#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../src/index.html">Accueil</a></li>
+                <li><a href="../src/index.html#projets">Projets</a></li>
+                <li><a href="../src/bilanApprentissagesBut2.html">Bilan d'apprentissages</a></li>
+                <li><a href="../src/index.html#experiences">Expériences</a></li>
+                <li><a href="../src/index.html#contact">Contact</a></li>
+                <li><button id="dark-mode-toggle">🌙</button></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Réécriture de zéro de l'algorithmique du jeu Magic: The Gathering Arena.</h1>
+        <section id="presentation">
+            <h2>Contexte du projet</h2>
+            <p><strong>Équipe :</strong> 3 - Clément Dubois, Romain Dellaroli et Sophiane Alami Chentoufi.</p>
+            <p><strong>Durée :</strong> 6 semaines - <em>En cours</em></p>
+            <p><strong>Description :</strong> Reproduire de zéro l'algorithmique du jeu Magic: The Gathering Arena, de la structure d'une carte jusqu'au déroulement d'une partie, dans le cadre d'un projet académique. Le jeu a été choisi pour la richesse de ses mécaniques et la difficulté que représente leur modélisation.</p>
+            <p><strong>Type de projet :</strong> Universitaire - projet évalué par M. Malo Gasquet, professeur de développement informatique.</p>
+            <p><strong>Contraintes :</strong> Utiliser des technologies non apprises pendant la formation ; aucune architecture prédéfinie, à concevoir entièrement ; délai de 6 semaines.</p>
+            <p><strong>Technologies utilisées :</strong> HTML, CSS, JavaScript, TypeScript, Node.js, Express, Socket.io, Electron.</p>
+            <p><strong>Méthodes de travail :</strong></p>
+            <ul>
+                <li>Analyse de l'existant en groupe : prise de notes commune sur les règles et les mécaniques du jeu avant toute ligne de code.</li>
+                <li>Choix concerté de deux decks du jeu, afin de définir un périmètre de mécaniques réaliste pour la durée du projet.</li>
+                <li>Répartition par domaine : Romain Dellaroli sur l'implémentation des effets des cartes, Sophiane Alami Chentoufi sur le back du jeu, et moi sur l'installation d'Electron et la relation client-serveur avec Socket.io.</li>
+            </ul>
+            <p><strong>Contribution personnelle :</strong></p>
+            <ul>
+                <li><a href="#electron">Installation et configuration d'Electron pour l'application de bureau</a></li>
+                <li><a href="#socket">Mise en place de la relation client-serveur avec Socket.io, entre la logique du jeu et l'interface graphique.</a></li>
+            </ul>
+            <p><strong>Compétences travaillées :</strong></p>
+            <ul>
+                <li>Electron : initialisation du projet, distinction entre processus principal et processus d'affichage, communication entre les deux, scripts de lancement.</li>
+                <li>Socket.io : création d'un serveur de sockets attaché à Express, émission et réception d'événements personnalisés, diffusion des changements d'état à l'interface.</li>
+                <li>TypeScript : typage des structures de données du jeu (cartes, effets, état d'une partie) et intérêt du typage dans un travail à plusieurs sur un même modèle.</li>
+                <li>Node.js / Express : organisation d'un serveur, gestion des dépendances npm et des scripts de démarrage.</li>
+                <li>Travail en équipe : répartition par domaines fonctionnels et intégration de modules écrits par d'autres membres.</li>
+                <li>Gestion de projet : analyse de l'existant, choix technologiques et architecturaux sans modèle imposé.</li>
+            </ul>
+        </section>
+
+
+        <section id="electron">
+            <h2>Installation et configuration d'Electron</h2>
+            <p>Problème à résoudre : le projet devait aboutir à une application de bureau jouable, alors qu'aucun membre de l'équipe n'avait déjà utilisé Electron. Il fallait donc mettre en place l'environnement technique et l'architecture de l'application avant même que la logique du jeu soit écrite.</p>
+            <p>Ma solution :</p>
+            <p>J'ai pris en charge l'installation et la configuration complète d'Electron :</p>
+            <ul>
+                <li>Initialisation du projet Node et installation des dépendances, dont Electron et TypeScript</li>
+                <li>Création du processus principal (main) et du processus d'affichage (renderer), selon une architecture à deux processus</li>
+                <li>Configuration des scripts npm de lancement de l'application</li>
+                <li>Mise en place du canal de communication entre l'interface et la logique du jeu</li>
+            </ul>
+            <p>Extrait de mon code pour la configuration d'Electron :</p>
+
+            <img src="../ressource/images/Magic/codeElectronConfig.png" alt="Capture d'écran de la configuration Electron">
+            
+            <p>Mon approche :</p>
+            <ul>
+                <li>J'ai commencé par un projet minimal qui s'ouvre et s'affiche, avant d'y brancher le jeu, pour valider chaque étape</li>
+                <li>J'ai isolé l'interface graphique de la logique du jeu, afin que chaque membre de l'équipe puisse travailler sur sa partie sans bloquer les autres</li>
+                <li>J'ai documenté la configuration retenue pour que mes coéquipiers puissent lancer le projet sans dépendre de moi</li>
+            </ul>
+            <p>Résultat : une application de bureau fonctionnelle qui se lance via Electron et affiche l'interface du jeu. <em>[à compléter : préciser ce qui était visible/ jouable à la fin, et joindre la capture d'écran ou le GIF de l'application lancée].</em></p>
+        </section>
+
+        <section id="socket">
+            <h2>Construction de la relation client-serveur avec Socket.io</h2>
+            <p>Mon défi : faire dialoguer la logique du jeu, écrite par mon coéquipier, et l'interface graphique, sans que l'une ait besoin de connaître le fonctionnement interne de l'autre, le tout avec une technologie que nous découvrions.</p>
+            <p>Ce que j'ai fait :</p>
+            <p>J'ai mis en place un serveur Express sur lequel est attaché Socket.io, puis la connexion du client Electron vers ce serveur :</p>
+            <img src="../ressource/images/Magic/socketIOConfig.png" alt="illustrationExpressAvecSocketIO">
+            <p>J'ai défini les événements échangés entre les deux côtés : le client envoie une action (poser une carte, passer le tour), le serveur applique la logique du jeu et renvoie le nouvel état à l'interface.</p>
+            <p>J'ai testé la communication avec des événements simples avant de la brancher sur les vraies mécaniques du jeu.</p>
+            <p>Mon choix de design :</p>
+            <ul>
+                <li>Faire transiter uniquement des données (l'état de la partie) et non du code, pour garder l'interface indépendante de la mécanique</li>
+                <li>Regrouper la diffusion dans un seul événement d'état, plus simple à suivre et à déboguer qu'une multitude d'événements</li>
+                <li>Conserver un format de données typé en TypeScript, commun aux deux côtés de la connexion</li>
+            </ul>
+            <p>Impact : l'interface graphique et la logique du jeu communiquent en continu, ce qui permet de jouer une partie en temps réel dans l'application de bureau.</p>
+        </section>
+
+        <section id="presentation-jeu">
+            <h2>Présentation du jeu :</h2>
+            <p>
+                L'application ouvre deux fenêtre : une pour chaque joueur.
+                Les joueurs tombent sur la page ci-dessous sur laquelle ils pourront se connecter et lancer le jeu.
+                Le joueur est invité à rentrée l'identifiant de la partie ainsi que son pseudo.
+            </p>
+            <img src="../ressource/images/Magic/connexionSocketVueInterface.png" alt="connexionSocketVueInterface">
+            
+            <p>Une fois que l'utilisateur s'est connecté, le jeu attend que le deuxième joueur se connecter.</p>
+            <img src="../ressource/images/Magic/vueInterfaceAttenteUtilisateurConnexion.png" alt="vueInterfaceAttenteUtilisateurConnexion">
+
+            <p>
+                Une fois que les deux joueurs sont connectés, le jeu leur demande de choisir leur deck.
+            </p>
+            <img src="../ressource/images/Magic/vueInterfaceChoixDeck.png" alt="illustrationChoixDuDeck">
+
+            <p>Ensuite, les joueurs sont invités à choisir s'ils veulent repiocher des cartes ou les gardés.</p>
+            <img src="../ressource/images/Magic/vueInterfaceChoixMulgane.png" alt="choixMulgane">
+
+            <p>Prochainement, il sera possible de jouer la partie.</p>
+
+        </section>
+
+        <a href="#presentation" id="top-page" class="fix-img">
+            <img src="../ressource/images/retourHaut.png" alt="top-pages">
+        </a>
+
+        <a href="https://github.com/rybois-dev" id="github" class="fix-img">
+            <img src="../ressource/images/github.png" alt="github">
+        </a>
+        <a href="../ressource/documents/CV-DUBOIS-CLEMENT.pdf" target="_blank" id="cv" class="fix-img">
+            <img src="../ressource/images/monCV.png" alt="cv">
+        </a>
+        <a href="https://www.linkedin.com/in/clementdubois1" target="_blank" id="linkedin" class="fix-img">
+            <img src="../ressource/images/linkedin-app-icon.svg" alt="linkedin">
+        </a>
+    </main>
+    <footer>
+        <p>&copy; 2026 Mon Portfolio. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>

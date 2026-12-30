@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Maintenance en cours — Mon Portfolio</title>
+    <meta name="description" content="Le site est temporairement en maintenance. Merci de revenir dans quelques instants.">
+
+    <link rel="stylesheet" href="../ressource/css/new_style.css">
+    <link rel="stylesheet" href="../ressource/css/maintenance.css">
+    <script src="../ressource/script/maintenance.js" defer></script>
+</head>
+<body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header>
+        <div class="burger">
+            <img src="../ressource/images/menu2.png" alt="menuFerme" id="ferme">
+            <img src="../ressource/images/menu_ouvert.png" alt="menuOuvert" id="ouvert">
+            <div id="menu2">
+                <div><a href="../src/index.html">Accueil</a></div>
+                <div><a href="../src/index.html#projets">Projets</a></div>
+                <div><a href="../src/bilanApprentissagesBut2.html">Bilan d'apprentissages</a></div>
+                <div><a href="../src/index.html#experiences">Expériences</a></div>
+                <div><a href="../src/index.html#contact">Contact</a></div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../src/index.html">Accueil</a></li>
+                <li><a href="../src/index.html#projets">Projets</a></li>
+                <li><a href="../src/bilanApprentissagesBut2.html">Bilan d'apprentissages</a></li>
+                <li><a href="../src/index.html#experiences">Expériences</a></li>
+                <li><a href="../src/index.html#contact">Contact</a></li>
+                <li><button id="dark-mode-toggle" type="button" aria-label="Basculer le mode sombre">🌙</button></li>
+            </ul>
+        </nav>
+        <noscript><p class="noscript">Veuillez activer les scripts pour une meilleure expérience.</p></noscript>
+    </header>
+
+    <main id="contenu">
+        <section class="maintenance" role="status" aria-live="polite">
+            <div class="icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </div>
+
+            <h1>Maintenance en cours</h1>
+            <p class="lead">
+                Le site est momentanément indisponible pour une mise à jour technique.
+                Merci de votre patience, il sera de retour très rapidement.
+            </p>
+
+            <div class="progress" aria-hidden="true"></div>
+            <p class="progress-label">Mise à jour des services</p>
+
+            <div class="meta">
+                <div class="meta-item">
+                    <span class="k">Début de l'intervention</span>
+                    <span class="v">Aujourd'hui</span>
+                </div>
+                <div class="meta-item">
+                    <span class="k">Retour estimé</span>
+                    <span class="v" id="retour">Dans moins d'une heure</span>
+                </div>
+                <div class="meta-item">
+                    <span class="k">Statut</span>
+                    <span class="v">En cours</span>
+                </div>
+            </div>
+
+            <div class="actions">
+                <a class="btn" href="mailto:clement.dubois2@laposte.net?subject=Site%20en%20maintenance">Me contacter</a>
+                <a class="btn btn-ghost" href="https://www.linkedin.com/in/clementdubois1" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="btn btn-ghost" href="https://github.com/rybois-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Mon Portfolio. Tous droits réservés.<br>
+        <a class="footer-link" href="mailto:clement.dubois2@laposte.net">Signaler un problème</a></p>
+    </footer>
+</body>
+</html>

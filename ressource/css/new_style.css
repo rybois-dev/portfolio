@@ -132,6 +132,12 @@ main {
     text-align: center;
 }
 
+.lien-desactive-css {
+    pointer-events: none;
+    cursor: default;
+    opacity: 0.7;
+}
+
 section {
     margin-bottom: 2rem;
     padding: 1.5rem;
