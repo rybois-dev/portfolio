@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../ressource/css/new_style.css">
+    <script src="../ressource/script/script.js"></script>
+    <title>Sondage du camp d'été 2026 — EEUDF Calvisson</title>
+</head>
+<body>
+    <header>
+        <div class="burger">
+            <img src="../ressource/images/menu2.png" alt="menuFerme" id="ferme">
+            <img src="../ressource/images/menu_ouvert.png" alt="menuOuvert" id="ouvert">
+            <div id="menu2">
+                <div>
+                    <a href="../src/index.html">Accueil</a>
+                </div>
+                <div>
+                    <a href="../src/index.html#projets">Projets</a>
+                </div>
+                <div>
+                    <a href="../src/bilanApprentissagesBut2.html">Bilan d'apprentissages</a>
+                </div>
+                <div>
+                    <a href="../src/index.html#experiences">Expériences</a>
+                </div>
+                <div>
+                    <a href="../src/index.html#contact">Contact</a>
+                </div>
+            </div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="../src/index.html">Accueil</a></li>
+                <li><a href="../src/index.html#projets">Projets</a></li>
+                <li><a href="../src/bilanApprentissagesBut2.html">Bilan d'apprentissages</a></li>
+                <li><a href="../src/index.html#experiences">Expériences</a></li>
+                <li><a href="../src/index.html#contact">Contact</a></li>
+                <li><button id="dark-mode-toggle">🌙</button></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <h1>Création d'un sondage en ligne pour le camp d'été 2026 des Éclaireuses et Éclaireurs Unionistes de France de Calvisson.</h1>
+        <section id="presentation">
+            <h2>Contexte du projet</h2>
+            <p><strong>Équipe :</strong> <em>Clément Dubois</em></p>
+            <p><strong>Durée :</strong> <em>1 semaine</em></p>
+            <p><strong>Description :</strong> Les responsables du camp d'été 2026 du groupe local EEUDF de Calvisson avaient besoin de recueillir les envies des enfants et l'avis de leurs parents avant de construire le programme : folklore, durée d'exploration, activités sportives et créatives, veillées, pistes de progression personnelle, playlist du camp, constitution des équipes (sizaines), régime alimentaire et remarques libres. J'ai conçu et développé de zéro un questionnaire en ligne, découpé en une quinzaine d'étapes, dont les réponses sont envoyées par e-mail aux responsables du camp.</p>
+            <p><strong>Type de projet :</strong> <em>projet personnel / associatif pour mon groupe local scout</em></p>
+            <p><strong>Contraintes :</strong> Recueillir des données personnelles de mineurs (noms, régime alimentaire, traitements médicaux) impose de limiter leur circulation : aucune base de données, les réponses partent directement par e-mail, et une page dédiée explique le traitement des données. Le site devait en outre rester utilisable par des familles sur téléphone comme sur ordinateur, sans installation, et être hébergé gratuitement sur GitHub Pages.</p>
+            <p><strong>Technologies utilisées :</strong> HTML, CSS, JavaScript, EmailJS, GitHub Pages.</p>
+            <p><strong>Méthodes de travail :</strong></p>
+            <ul>
+                <li>Découpage du questionnaire en étapes courtes, une question ou un couple de questions par écran, pour éviter un formulaire interminable et rebutant.</li>
+                <li>Séparation des responsabilités en plusieurs fichiers JavaScript (affichage des étapes, envoi des réponses, barre de chargement) chargés en <code>defer</code>, et d'un décor animé isolé dans une <code>iframe</code>.</li>
+                <li>Réflexion en amont sur les données sensibles : page « traitement des données », envoi direct sans stockage, limitation du nombre d'envois.</li>
+            </ul>
+            <p><strong>Contribution personnelle :</strong></p>
+            <ul>
+                <li><a href="#formulaire">Conception et développement du formulaire multi-étapes</a></li>
+                <li><a href="#envoi">Envoi des réponses par e-mail avec EmailJS et barre de chargement</a></li>
+                <li><a href="#decor">Décor animé généré dynamiquement en JavaScript</a></li>
+            </ul>
+            <p><strong>Compétences travaillées :</strong></p>
+            <ul>
+                <li>JavaScript : manipulation du DOM (classe <code>cache</code>, affichage conditionnel des champs selon les réponses), écouteurs d'événements, validation avant passage à l'étape suivante.</li>
+                <li>JavaScript avancé : génération procédurale d'éléments (arbres, étoiles, nuages) avec <code>Math.random()</code> et <code>createElement</code>, animation via CSS et <code>requestAnimationFrame</code> avec une courbe d'accélération <em>ease-out cubic</em>.</li>
+                <li>API externe : intégration du SDK EmailJS, initialisation, envoi asynchrone et gestion des promesses (<code>then</code> / gestion d'erreur, redirection vers une page de succès ou d'échec).</li>
+                <li>Sécurité et protection des données : limitation de la fréquence d'envoi, blocage des navigateurs sans interface, minimisation des données collectées.</li>
+                <li>HTML / CSS : structure sémantique du formulaire, accessibilité des champs (<code>label for</code>), mise en page responsive, animations CSS.</li>
+                <li>UX : progression rassurante (barre de chargement, boutons Précédent / Suivant), formulation des questions adaptée à un public de jeunes enfants.</li>
+                <li>Mise en production : publication du site sur GitHub Pages.</li>
+            </ul>
+        </section>
+
+
+        <section id="formulaire">
+            <h2>Conception du formulaire multi-étapes</h2>
+            <p><strong>Problème à résoudre :</strong> le sondage couvrait une vingtaine de questions très différentes allant du folklore jusqu'aux traitements médicaux, en passant par les activités, les veillées, les pistes, la musique et la composition des équipes. Tout présenter sur une seule page aurait donné un formulaire long, intimidant et probablement abandonné en cours de route, d'autant que les familles le remplissent avec leurs enfants.</p>
+
+            <p><strong>Le principe retenu est une seule étape visible :</strong> le formulaire entier reste un unique <code>&lt;form id="form-access"&gt;</code>, découpé en 19 <code>&lt;section&gt;</code>. Toutes portent la classe <code>cache</code> (masquée par le CSS) sauf la première, l'écran d'accueil. Les réponses ne sont donc jamais perdues lorsqu'on change d'écran : elles restent dans les champs du DOM, et c'est seulement au moment de l'envoi qu'elles sont toutes relues d'un coup. Chaque étape porte ses propres boutons « Précédent » et « Suivant », qui appellent respectivement <code>precedent()</code> et <code>suivant()</code> en <code>onclick</code>.</p>
+
+            <p><strong>Les étapes, dans l'ordre :</strong></p>
+            <ul>
+                <li>Un écran d'accueil adressé aux parents, suivi de l'identité de l'enfant (prénom et nom, seuls champs obligatoires)</li>
+                <li>Les envies de camp : folklore souhaité, durée de l'exploration (menu 1 à 3 jours), deux activités sportives, deux activités créatives ou ludiques, une veillée décrite librement</li>
+                <li>Un écran pédagogique qui explique ce qu'est une « piste » et les cinq animaux qui la symbolisent (Riki, Éréné, Baghera, Baloo, Fiber)</li>
+                <li>L'intention de réaliser une piste, puis <em>seulement</em> si la réponse est « Oui » si l'animal choisi et l'idée déjà en tête</li>
+                <li>La playlist : trois musiques, avec la mention explicite que les propos grossiers ou discriminants sont rejetés</li>
+                <li>Un écran d'explication sur la raison des équipes (les services quotidiens et le concours inter-sizaine) et sur la méthode retenue (âge, ancienneté, séparation des fratries), puis les noms de trois amis et la candidature au rôle de sizenier</li>
+                <li>Les informations sensibles : régime alimentaire particulier, traitement médical en cours (avec rappel qu'une ordonnance sera exigée)</li>
+                <li>Un champ de suggestions libres, puis l'écran « Envoi en cours… » avec sa barre de progression</li>
+            </ul>
+
+            <p><strong>L'affichage conditionnel :</strong> c'est le point technique le plus intéressant du formulaire. Certaines parties ne doivent apparaître que si la réponse précédente l'exige. J'ai pour cela enfermé le bloc concerné dans un <code>div</code> portant à la fois la classe <code>cache</code> et une classe dédiée (<code>transitionPiste</code>), qui est retirée ou ajoutée par le script. Le questionnaire s'adapte donc en direct à la réponse, sans recharger la page et sans changer la structure du formulaire.</p>
+
+            <p><strong>Extrait de mon code pour les champs conditionnels :</strong></p>
+            <pre><code>&lt;label for="pisteIntention"&gt;As-tu l'intention de réaliser une piste ?&lt;/label&gt;
+&lt;select id="pisteIntention" name="pisteIntention"&gt;
+    &lt;option value="Ne prononce pas" selected&gt;Ne pas renseigner&lt;/option&gt;
+    &lt;option value="Non"&gt;Non&lt;/option&gt;
+    &lt;option value="Oui"&gt;Oui&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;div class="cache transitionPiste"&gt;
+    &lt;label for="wishPiste"&gt;Avec quel animal voudrais-tu passer ta piste ?&lt;/label&gt;
+    &lt;select id="wishPiste" name="wishPiste"&gt;...&lt;/select&gt;
+&lt;/div&gt;</code></pre>
+
+            <p><strong>La validation et les retours :</strong> une fonction de vérification bloque le passage à la suite tant que le prénom et le nom de l'enfant ne sont pas renseignés ; un rappel « * champ requis » figure sous les champs concernés. Les messages destinés à l'utilisateur sont accueillis dans un conteneur dédié (<code>#flashes-container</code>) plutôt que dans des <code>alert()</code>, ce qui garde la charte graphique intacte.</p>
+
+            <p><strong>Mon approche :</strong></p>
+            <ul>
+                <li>J'ai reformulé chaque question comme un enfant la comprendrait, avec une option « Ne pas renseigner » pour ne jamais forcer une réponse</li>
+                <li>J'ai placé un écran explicatif avant chaque partie complexe : le concept de piste avec ses cinq animaux, puis le rôle et la fabrication des équipes — pour que chaque question ait du sens</li>
+                <li>J'ai renvoyé les questions les plus délicates (santé, régime alimentaire) en fin de parcours, une fois la confiance installée</li>
+                <li>J'ai adapté les types de champs à la nature des réponses : <code>select</code> pour les choix fermés, <code>text</code> pour les réponses courtes, <code>textarea</code> pour les idées et les suggestions, <code>hidden</code> pour l'identifiant du sondage</li>
+            </ul>
+
+            <p><strong>Résultat :</strong> un parcours fluide, étape par étape, qui guide familles et enfants du message de bienvenue jusqu'à l'envoi des réponses, sur un seul fichier HTML. <em>[à compléter : joindre une capture d'écran ou un GIF du parcours].</em></p>
+        </section>
+
+        <section id="envoi">
+            <h2>Envoi des réponses par e-mail avec EmailJS</h2>
+            <p><strong>Mon défi :</strong> recevoir les réponses sans héberger de base de données, et sans déléguer le stockage des données de mineurs à un service tiers.</p>
+
+            <p><strong>Le traitement de la soumission :</strong> le formulaire est intercepté sur l'événement <code>submit</code>. J'appelle d'abord <code>event.preventDefault()</code> pour empêcher le rechargement standard de la page, puis je lis chaque champ du DOM avec <code>document.getElementById(...).value</code> et je les regroupe dans un objet <code>formData</code> — vingt-sept entrées, dont un nom de sondage fixe et l'identifiant <code>idSondage</code> transmis par un champ caché. Cet objet est ensuite confié à EmailJS, associé à un service et à un modèle de message.</p>
+
+            <pre><code>form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const formData = {
+        name_poll: 'Sondage du camp d été',
+        surname_children: document.getElementById('surname_children').value,
+        name_children: document.getElementById('name_children').value,
+        folklore: document.getElementById('folklore').value,
+        // ... une entrée par champ du formulaire
+        idSondage: document.querySelector('input[name="idSondage"]').value
+    };
+
+    emailjs.send('service_id', 'template_id', formData)
+        .then(function(response) {
+            window.location.href = 'success.html';
+        }, function(error) {
+            window.location.href = 'error.html';
+        });
+});</code></pre>
+
+            <p><strong>Le traitement des réponses :</strong> l'écouteur est posé après <code>DOMContentLoaded</code>, pour être certain que tous les champs existent quand le script s'exécute. Le résultat de l'envoi est géré par une promesse : en cas de succès, l'utilisateur est redirigé vers une page de confirmation, et en cas d'échec vers une page d'erreur — le visiteur sait toujours ce qui s'est passé, et ne reste pas devant une page figée.</p>
+
+            <p><strong>La sécurisation de l'appel :</strong> à l'initialisation d'EmailJS, j'ai réglé plusieurs protections : le blocage des navigateurs sans interface (pour limiter les envois automatisés), une liste noire d'adresses sur la variable <code>email</code>, et une limitation de fréquence qui n'autorise qu'un envoi toutes les dix secondes. Un même visiteur ne peut donc pas saturer la boîte des responsables du camp.</p>
+
+            <p><strong>La barre de chargement :</strong> l'envoi n'étant pas instantané, j'ai ajouté une barre de progression affichée pendant l'opération. Elle est animée dans une boucle <code>requestAnimationFrame</code> et non par un simple <code>setInterval</code> : la progression suit le temps réel écoulé, avec une courbe <em>ease-out cubic</em> (la progression ralentit à l'approche de 100 %) pour un rendu plus naturel. La valeur est bornée entre 1 et 100 % afin que la barre ne reste jamais vide et n'aperçoive jamais le chiffre exact.</p>
+
+            <pre><code>function startLoading(duration = 4000) {
+    if (intervalId) return;
+    const start = performance.now();
+    const from = progress;
+    const target = 100;
+
+    intervalId = requestAnimationFrame(function step(ts) {
+        const elapsed = ts - start;
+        const t = Math.min(1, elapsed / duration);
+        const eased = 1 - Math.pow(1 - t, 3);      // ease-out cubic
+        const current = Math.round(from + (target - from) * eased);
+        updateBar(current);
+        if (t &lt; 1) {
+            intervalId = requestAnimationFrame(step);
+        } else {
+            intervalId = null;
+        }
+    });
+}</code></pre>
+            <p>La barre est déclenchée par le bouton d'envoi du formulaire (<code>#start</code>), et le texte sous la barre invite à ne pas recharger la page pendant l'envoi.</p>
+
+            <p><strong>Mon choix de design :</strong></p>
+            <ul>
+                <li>Prévenir l'utilisateur qu'il ne doit pas recharger la page pendant l'envoi</li>
+                <li>Rediriger vers une page de succès ou d'échec explicite plutôt que de laisser la page figée</li>
+                <li>Aucune base de données : les réponses n'existent que le temps d'un e-mail, ce qui limite au strict nécessaire la conservation de données de mineurs</li>
+            </ul>
+
+            <p>Interface de email.js qui reçoit les champs et les changent les mots clés définit dans le code et la template par les valeurs qu'il va recevoir. Lors de la validation du sondage.</p>
+            <img src="../ressource/images/sondageScout/email.js.png" alt="EmailJS">
+            <p>Un e-mail est ensuite envoyé, à partir du modèle, à l'adresse renseignée.</p>
+  
+            <p><strong>Impact :</strong> les réponses arrivent directement dans la boîte des responsables, sans serveur ni base de données à maintenir. </p>
+            
+        </section>
+
+        <section id="decor">
+            <h2>Décor animé généré en JavaScript</h2>
+            <p><strong>Mon défi :</strong> créer une ambiance de forêt de nuit pour plonger les familles dans l'univers du camp, sans alourdir le code ni multiplier à la main les balises.</p>
+
+            <p><strong>Le principe :</strong> le décor n'est pas écrit en HTML, il est fabriqué par le script au chargement de la page. Trois boucles créent les éléments avec <code>document.createElement('div')</code>, leur donnent une classe CSS (<code>.tree</code>, <code>.star</code>, <code>.cloud</code>), puis tirent au sort leurs caractéristiques avec <code>Math.random()</code> avant de les ajouter au conteneur. Chaque élément a ainsi sa propre position, sa propre taille, sa propre durée d'animation et son propre délai, le tout sans une seule ligne de HTML dupliquée.</p>
+
+            <pre><code>for (let i = 0; i &lt; 30; i++) {
+    const tree = document.createElement('div');
+    tree.className = 'tree';
+
+    tree.style.left = `${Math.random() * 100}%`;
+    tree.style.height = `${80 + Math.random() * 70}px`;
+    tree.style.animationDuration = `${5 + Math.random() * 10}s`;
+    tree.style.animationDelay = `${Math.random() * 5}s`;
+
+    forest.appendChild(tree);
+}</code></pre>
+
+            <p><strong>Ce qui est généré :</strong></p>
+            <ul>
+                <li><strong>30 arbres</strong> répartis sur toute la largeur, hauts de 80 à 150 pixels, qui se balancent selon une durée de 5 à 15 secondes</li>
+                <li><strong>50 étoiles</strong> placées dans le tiers supérieur du ciel, larges de 1 à 4 pixels, qui clignotent sur 2 à 6 secondes</li>
+                <li><strong>5 nuages</strong> de 50 à 150 pixels de large, qui dérivent lentement sur 15 à 30 secondes</li>
+            </ul>
+
+            <p><strong>L'isolation :</strong> le décor vit dans une <code>&lt;iframe&gt;</code> dédiée (<code>scout-background.html</code>) superposée au formulaire. Ce choix a plusieurs avantages : le script du décor ne touche jamais au DOM du formulaire, il ne peut pas entrer en conflit avec lui, et un problème d'affichage dans le décor n'empêche pas le questionnaire de fonctionner. Les durées et délais tirés au sort garantissent par ailleurs que les éléments ne se mettent jamais en mouvement au même moment : la forêt ondule, les étoiles scintillent de façon désynchronisée.</p>
+
+            <p><strong>Résultat :</strong> une page vivante, différente à chaque visite, qui ne coûte qu'un court script et aucune image. </p>
+
+            <img src="../ressource/images/sondageScout/pageAcceuil.png" alt="Accueil">
+            <img src="../ressource/images/sondageScout/entrePrenomNom.png" alt="choixNomPrenom">
+            <img src="../ressource/images/sondageScout/folklore.png" alt="folklore">
+            <img src="../ressource/images/sondageScout/presentationActivite.png" alt="presentationActivite">
+            <img src="../ressource/images/sondageScout/piste.png" alt="annoncePiste">
+            <img src="../ressource/images/sondageScout/choixPiste.png" alt="choixPiste">
+            <img src="../ressource/images/sondageScout/ChoixMusique.png" alt="choixMusique">
+            <img src="../ressource/images/sondageScout/barreDeChargement.png" alt="barreDeChargement">
+        
+        </section>
+
+        <section>
+            <a href="https://rybois-dev.github.io/sondage-camp-ete-scout/sondage-camp-ete.html" target="_blank" class="btn">Voir le site</a>
+        </section>
+
+        <a href="#presentation" id="top-page" class="fix-img">
+            <img src="../ressource/images/retourHaut.png" alt="top-pages">
+        </a>
+
+        <a href="https://github.com/rybois-dev" id="github" class="fix-img">
+            <img src="../ressource/images/github.png" alt="github">
+        </a>
+        <a href="../ressource/documents/CV-DUBOIS-CLEMENT.pdf" target="_blank" id="cv" class="fix-img">
+            <img src="../ressource/images/monCV.png" alt="cv">
+        </a>
+        <a href="https://www.linkedin.com/in/clementdubois1" target="_blank" id="linkedin" class="fix-img">
+            <img src="../ressource/images/linkedin-app-icon.svg" alt="linkedin">
+        </a>
+    </main>
+    <footer>
+        <p>&copy; 2026 Mon Portfolio. Tous droits réservés.</p>
+    </footer>
+</body>
+</html>
